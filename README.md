@@ -8,7 +8,7 @@
 <p align="left">
   📍 Ho Chi Minh City, Vietnam &nbsp;•&nbsp; 
   ✉️ <a href="mailto:huyvubui1609@gmail.com">huyvubui1609@gmail.com</a> &nbsp;•&nbsp; 
-  💼 <a href="https://linkedin.com">LinkedIn</a>
+  💼 <a href="https://www.linkedin.com/in/vubuihuy/">LinkedIn</a>
 </p>
 
 ---
