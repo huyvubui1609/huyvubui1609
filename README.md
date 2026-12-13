@@ -1,4 +1,4 @@
-# Bùi Huy Vũ (Leo Bui)
+# Bùi Huy Vũ
 
 <p align="left">
   <strong>Senior / Staff Mobile Platform & Systems Engineer</strong><br/>
