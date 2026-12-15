@@ -1,5 +1,3 @@
-# Bùi Huy Vũ
-
 <p align="left">
   <strong>Senior / Staff Mobile Platform & Systems Engineer</strong><br/>
   <em>On-Device AI Runtimes • Android Platform & Native NDK/C++ • High-Concurrency & Offline-First Architectures</em>
