@@ -1,77 +1,93 @@
 # Bùi Huy Vũ (Leo Bui)
 
-<p align="left">
-  <strong>Senior / Staff Mobile Platform & Systems Engineer</strong><br/>
-  <em>On-Device AI Runtimes • Android NDK/C++ Platform • Hardware Protocols & Emulation • Offline-First Resilient Systems</em>
-</p>
+**Senior Mobile Systems Engineer**  
+Ho Chi Minh City, Vietnam
 
-<p align="left">
-  📍 Ho Chi Minh City, Vietnam &nbsp;•&nbsp; 
-  ✉️ <a href="mailto:huyvubui1609@gmail.com">huyvubui1609@gmail.com</a> &nbsp;•&nbsp; 
-  💼 <a href="https://linkedin.com">LinkedIn</a>
-</p>
+[Email](mailto:huyvubui1609@gmail.com) · [LinkedIn](https://www.linkedin.com/in/vubuihuy/) · [GitHub](https://github.com/huyvubui1609)
 
----
+I build Android systems, native bridges, and local-first mobile software. I care about isolation, verification, and small, measurable runtime paths.
 
-### ⚡ Architectural Philosophy & Core Competencies
+## Core skills
 
-Specializing in high-throughput, resource-constrained mobile and edge software—bridging low-level systems programming (NDK/C++, Java NIO, Hardware Protocols) with modern reactive UI and robust offline-first distributed architectures.
+| Area | Skills |
+|---|---|
+| Android | Kotlin, Jetpack Compose, NDK/C++, JNI, AndroidX, Lifecycle |
+| Native | C++20, DirectByteBuffer, LiteRT/ONNX, NEON, POSIX, StrongBox |
+| Networking | WebRTC, BLE GATT, mDNS, Java NIO, ESC/POS, WebSocket |
+| Cross-platform | Flutter, Dart, Kotlin Multiplatform, Compose Multiplatform |
 
-```
-┌─────────────────────────────────────────────────────────────────────────────────────────────┐
-│                                  Core Engineering Domains                                   │
-├──────────────────────────┬──────────────────────────┬───────────────────────────────────────┤
-│ Systems & Native NDK     │ Edge AI & Hardware Media │ Hardware Protocols & POS Infra        │
-├──────────────────────────┼──────────────────────────┼───────────────────────────────────────┤
-│ • Modern C++20 / NDK     │ • Heterogeneous Silicon  │ • Epson ESC/POS Byte-Level Standard   │
-│ • DirectByteBuffer Bus   │   (CPU NEON / GPU / NPU) │ • Non-blocking Java NIO Socket Engine │
-│ • StrongBox TEE Keystore │ • LiteRT & ONNX Runtime  │ • Compose Multiplatform 2D Roll Canvas│
-│ • Kernel /proc Anti-Hook │ • WebRTC Video Streaming │ • Drift SQLite Concurrency & Deadlock │
-│ • JankStats Telemetry    │ • CameraX & BLE GATT     │ • Automated SSIM Pixel CI Gate        │
-└──────────────────────────┴──────────────────────────┴───────────────────────────────────────┘
-```
+## Projects
 
----
+### [NanoKernel Mobile](https://github.com/huyvubui1609/nanokernel_mobile)
 
-### 🛡️ Flagship Open-Source Architecture Systems
+A sandboxed Android Mini-App runtime and native bridge for super-app hosts.
 
-#### 1. [NeuroShield Core](https://github.com/huyvubui1609/neuroshield_core)
-> **Production-Grade Native Android Infrastructure SDK: Heterogeneous On-Device AI (LiteRT/ONNX), Hardware-Rooted Security & Zero-Overhead Telemetry**
-- **Target Domains:** On-Device AI Runtimes, Mobile Platform Core, Security & Telemetry *(Qualcomm, Axon, Zalo, MoMo)*.
-- **Core Tech Stack:** Android NDK (C++20), Kotlin 2.0 (K2), Google LiteRT / ONNX Runtime, Android Keystore StrongBox, Jetpack Compose.
-- **Architectural Invariants:**
-  - **Zero-Copy Pipeline:** Direct off-heap frame transfer via `DirectByteBuffer` between camera acquisition and inference providers.
-  - **Kernel-Level Anti-Tamper:** Kernel memory map inspector (`/proc/self/maps`) detecting dynamic instrumentation frameworks (Frida, Xposed, Substrate).
-  - **Non-Intrusive Telemetry:** Sub-16ms frame drop watchdog using AndroidX `JankStats` with zero UI-thread reflection overhead.
+- Runs each Mini-App from a separate `https://{label}.internal/` origin; cookie and storage isolation is covered by `CookieIsolationTest`.
+- Verifies Ed25519-signed `.nap` packages in memory before extraction, blocks Zip Slip paths, and sets private `0700` directories.
+- Uses a reflection-free JSON-RPC 2.0 handler, a three-stage permission broker, a three-entry LRU pool, and `onTrimMemory` eviction.
+- Bridge round trip measured on a real Xiaomi phone: about 2.6 ms p50 natively and under 8 ms p50 end to end from JavaScript.
+- Tested on six real devices from Android 10 to 16 (five on BrowserStack, one local). A Node.js/TypeScript CLI, `nanopack`, bundles and signs packages.
 
-#### 2. [VirtualHub](https://github.com/huyvubui1609/virtualhub)
-> **Open-Source, Cross-Platform Virtual Hardware Peripheral, POS Protocol Mocking Engine & Universal Driver SDK**
-- **Target Domains:** Peripheral Hardware Interop, Protocol Emulation, CI/CD Visual Gates, POS SaaS *(Motorola Solutions, EPOS, ANDPAD, Zalo)*.
-- **Core Tech Stack:** Kotlin 2.0, Compose Multiplatform (Desktop & Web), Java NIO TCP (`:9100`), WebSocket (`:9101`), mDNS, Skia 2D, Pure Kotlin Driver SDK.
-- **Architectural Invariants:**
-  - **Zero-Cloud Hardware Mocking:** Full Epson ESC/POS raster bit-image protocol emulation with mechanical audio synthesis and 1-click fault injection (Paper Out, Cover Open via `DLE EOT`).
-  - **Atomic Coroutine Driver SDK:** Channel Actor + Mutex queue serialization preventing interleaved wire corruption across concurrent coroutines.
-  - **Headless Visual CI Gate:** Headless Skia receipt rendering CLI enforcing Structural Similarity Index Measure (SSIM) pixel gates in cloud CI/CD pipelines.
+**Stack:** Kotlin, Android SDK, Ed25519, JSON-RPC 2.0, WebView, WebViewAssetLoader, Node.js, TypeScript
 
-#### 3. [OpenSentinel](https://github.com/huyvubui1609/opensentinel)
-> **Open-Source Edge Surveillance & Mission Control Platform (Android, Windows Desktop & Web)**
-- **Target Domains:** Edge Surveillance, Mission Control, Video Ingestion & Telemetry *(Motorola Solutions, Axon, ANDPAD)*.
-- **Core Tech Stack:** Flutter (Dart), WebRTC, Bluetooth Low Energy (BLE GATT), Background Isolates, Hive.
-- **Architectural Invariants:**
-  - Sub-second latency live video relay directly coupled with edge camera feeds and bi-directional telemetry.
-  - Cross-platform shared architecture executing identical domain logic across Mobile, Windows Desktop, and Web.
+**License:** [PolyForm Noncommercial 1.0.0](https://github.com/huyvubui1609/nanokernel_mobile/blob/main/LICENSE), source-available
 
-#### 4. [White-Label Store Platform](https://github.com/huyvubui1609/whitelabel_store)
-> **Enterprise-Grade Offline-First Multi-Tenant POS Retail Engine: Drift SQLite, Supabase Realtime, Deadlock-Free Atomic Concurrency & VietQR**
-- **Target Domains:** Enterprise Retail, Smart POS, High-Concurrency Transaction Engines *(EPOS, HCLTech, Qualgo)*.
-- **Core Tech Stack:** Flutter, Drift (SQLite), Supabase Postgres, Atomic Transaction State Machine.
-- **Architectural Invariants:**
-  - Deadlock-free local state machine handling burst traffic and simulated flash-sale race conditions.
-  - Offline mutation queue with bidirectional sync, automatic conflict resolution, and dynamic white-label theme token resolution.
+### [NeuroShield Core](https://github.com/huyvubui1609/neuroshield_core)
 
----
+A native Android infrastructure SDK for on-device inference, hardware-backed security, and frame telemetry.
 
-### 🛠️ Production Standards & Engineering Bar
-- **Trunk-Based Development:** Every commit passes a mandatory 4-step quality gate: Static Analysis $\rightarrow$ 100% Test Pass $\rightarrow$ Security Audit (Zero Secret Leaks) $\rightarrow$ Performance Review.
-- **Measurable Observability:** Systems prioritize deterministic behavior, minimal allocations on the hot path, and zero unhandled edge states.
-- **Pragmatic Simplicity:** Strict adherence to clean architecture and YAGNI—every line of code serves a verified production invariant.
+- Maps `DirectByteBuffer` camera frames directly to native memory for inference.
+- Routes work across LiteRT/NNAPI, Vulkan, and CPU NEON, with a documented 50 ms failover target.
+- Inspects `/proc/self/maps` and `/proc/self/status` for instrumentation and checks Android StrongBox or TEE-backed keys.
+
+**Stack:** Kotlin 2.0, C++20, Android NDK, LiteRT, ONNX, NNAPI, Vulkan, Jetpack Compose
+
+**License:** [PolyForm Noncommercial 1.0.0](https://github.com/huyvubui1609/neuroshield_core/blob/main/LICENSE), source-available
+
+### [VirtualHub](https://github.com/huyvubui1609/virtualhub)
+
+A cross-platform virtual POS peripheral and ESC/POS protocol emulator for Android and desktop.
+
+- Exposes RAW TCP on port 9100 and WebSocket on port 9101, with mDNS discovery.
+- Uses a Channel Actor and Mutex queue to serialize concurrent driver commands.
+- Includes a headless Skia CLI that compares rendered receipts by SSIM with a 0.95 threshold.
+
+**Stack:** Kotlin 2.0, Compose Multiplatform, Java NIO, mDNS, Skia, Android API 24+
+
+**License:** [PolyForm Noncommercial 1.0.0](https://github.com/huyvubui1609/virtualhub/blob/main/LICENSE), source-available
+
+### [OpenSentinel](https://github.com/huyvubui1609/opensentinel)
+
+An edge surveillance and command-center project for Android, Windows, and web.
+
+- Streams WebRTC P2P video from an Android edge node to a local command station.
+- Uses mDNS and BLE for discovery and pairing, with local Drift storage and 77 passing unit and widget tests.
+- Runs a four-stage quality and security gate before commit or push.
+
+**Stack:** Flutter, Dart, WebRTC, WebSocket, mDNS, BLE GATT, Drift, Dart Isolates
+
+**License:** [PolyForm Noncommercial 1.0.0](https://github.com/huyvubui1609/opensentinel/blob/main/LICENSE), source-available
+
+### [White-Label Store Platform](https://github.com/huyvubui1609/whitelabel_store)
+
+An offline-first, multi-tenant retail and POS platform for Android, iOS, web, Windows, and macOS.
+
+- Uses Drift/SQLite locally and Supabase/Postgres with ordered row locks for online transactions.
+- Generates VietQR payments and ESC/POS receipts, with 44 passing tests.
+- Routes customer storefront and merchant POS views by platform.
+
+**Stack:** Flutter, Dart, Drift, SQLite, Supabase, Riverpod, VietQR, ESC/POS
+
+**License:** [PolyForm Noncommercial 1.0.0](https://github.com/huyvubui1609/whitelabel_store/blob/main/LICENSE), source-available
+
+### Other
+
+[MovieList](https://github.com/huyvubui1609/MovieList): Kotlin and Compose movie browsing app with TMDB search, details, Room caching, Retrofit, Hilt, and offline support.
+
+[debloat-tv](https://github.com/huyvubui1609/debloat-tv): Lightweight Android TV optimization and package debloater utility for low-spec smart devices. Java, GPL-3.0.
+
+## How I work
+
+- Work on trunk and pass tests, lint, and security checks before each commit.
+- Verify device behavior on real hardware, not only emulators.
+- Keep implementation small and measure the runtime path.
