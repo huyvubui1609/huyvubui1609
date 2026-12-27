@@ -50,10 +50,10 @@ A cross-platform virtual POS peripheral and ESC/POS protocol emulator for Androi
 
 - Exposes RAW TCP on port 9100 and WebSocket on port 9101, with mDNS discovery.
 - Uses a Channel Actor and Mutex queue to serialize concurrent driver commands.
-- Shares the ESC/POS core across JVM, Android and an iOS SwiftUI app; iOS unit and UI tests run on the simulator in CI, and the app was checked on a real iPhone via BrowserStack.
+- Shares the ESC/POS core and driver SDK across Android (Compose) and iOS (SwiftUI); iOS unit and UI tests run on the simulator in CI, with Bonjour discovery and socket printing verified against local and stub printers.
 - Includes a headless Skia CLI that compares rendered receipts by SSIM with a 0.95 threshold.
 
-**Stack:** Kotlin 2.0, Kotlin Multiplatform (core: JVM + iOS), Compose Desktop, SwiftUI, Java NIO, mDNS, Skia, Android API 24+
+**Stack:** Kotlin 2.0, Kotlin Multiplatform (core + driver SDK: Android + iOS), Compose Desktop, SwiftUI, Java NIO, POSIX Sockets, mDNS/Bonjour, Skia, Android API 24+
 
 **License:** [PolyForm Noncommercial 1.0.0](https://github.com/huyvubui1609/virtualhub/blob/main/LICENSE), source-available
 
