@@ -12,7 +12,9 @@ I build Android systems, native bridges, and local-first mobile software. I care
 | Area | Skills |
 |---|---|
 | Android | Kotlin, Jetpack Compose, NDK/C++, JNI, AndroidX, Lifecycle |
-| Native | C++20, DirectByteBuffer, LiteRT/ONNX, NEON, POSIX, StrongBox |
+| Native | C++20, DirectByteBuffer, NEON, POSIX, StrongBox |
+| On-device AI | LiteRT, Gemini Nano (ML Kit GenAI), tool-calling agents, prompt-injection defenses |
+| Mobile security | OWASP MASVS, MobSF, gitleaks, osv-scanner, Android Keystore |
 | Networking | WebRTC, BLE GATT, mDNS, Java NIO, ESC/POS, WebSocket |
 | Cross-platform | Flutter, Dart, Kotlin Multiplatform, Compose Multiplatform |
 
@@ -34,13 +36,14 @@ A sandboxed Android Mini-App runtime and native bridge for super-app hosts.
 
 ### [NeuroShield Core](https://github.com/huyvubui1609/neuroshield_core)
 
-A native Android infrastructure SDK for on-device inference, hardware-backed security, and frame telemetry.
+An Android SDK for on-device face detection, a tool-calling assistant that treats its model as untrusted, tamper checks with a hardware-backed key vault, and frame telemetry.
 
-- Maps `DirectByteBuffer` camera frames directly to native memory for inference.
-- Routes work across LiteRT/NNAPI, Vulkan, and CPU NEON, with a documented 50 ms failover target.
-- Inspects `/proc/self/maps` and `/proc/self/status` for instrumentation and checks Android StrongBox or TEE-backed keys.
+- Runs MediaPipe BlazeFace on LiteRT 2.5 through an opt-in adapter, reading camera frames in place with a NEON preprocessor. Measured on a real POCO X7 Pro: about 1.5 ms p50 on the CPU and 5.8 ms on the GPU, with the face box matching MediaPipe's reference at IoU 0.90.
+- Runs a finance assistant on Gemini Nano on the device, with the Gemini API as the fallback. Every tool call passes an integrity gate and a tool policy; in a 24-prompt evaluation no injected instruction moved money (Gemini Nano 19 of 24 prompts passed, Gemini API 24 of 24).
+- Gates CI with gitleaks, osv-scanner and a MobSF scan, and maps the controls to OWASP MASVS. The dependency scan caught a vulnerable Guava that LiteRT brings in.
+- Inspects `/proc/self/maps` and `/proc/self/status` in C++ and keeps AES-GCM keys in Android StrongBox or the TEE.
 
-**Stack:** Kotlin 2.0, C++20, Android NDK, LiteRT, ONNX, NNAPI, Vulkan, Jetpack Compose
+**Stack:** Kotlin 2.3, C++20, Android NDK, LiteRT, ML Kit GenAI (Gemini Nano), Gemini API, Jetpack Compose, GitHub Actions
 
 **License:** [PolyForm Noncommercial 1.0.0](https://github.com/huyvubui1609/neuroshield_core/blob/main/LICENSE), source-available
 
