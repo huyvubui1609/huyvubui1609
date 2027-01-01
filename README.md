@@ -9,14 +9,15 @@ I build Android systems, native bridges, and local-first mobile software. I care
 
 ## Core skills
 
-| Area | Skills |
-|---|---|
-| Android | Kotlin, Jetpack Compose, NDK/C++, JNI, AndroidX, Lifecycle |
-| Native | C++20, DirectByteBuffer, NEON, POSIX, StrongBox |
-| On-device AI | LiteRT, Gemini Nano (ML Kit GenAI), tool-calling agents, prompt-injection defenses |
-| Mobile security | OWASP MASVS, MobSF, gitleaks, osv-scanner, Android Keystore |
-| Networking | WebRTC, BLE GATT, mDNS, Java NIO, ESC/POS, WebSocket |
-| Cross-platform | Flutter, Dart, Kotlin Multiplatform, Compose Multiplatform |
+| Area            | Skills                                                                              |
+| --------------- | ----------------------------------------------------------------------------------- |
+| Android         | Kotlin, Jetpack Compose, NDK/C++, JNI, AndroidX, Lifecycle                          |
+| Native          | C++20, DirectByteBuffer, NEON, POSIX, StrongBox                                     |
+| On-device AI    | LiteRT, Gemini Nano (ML Kit GenAI), tool-calling agents, prompt-injection defenses  |
+| Agent tooling   | Model Context Protocol (MCP), Agent Skills, Gradle Tooling, OIDC Trusted Publishing |
+| Mobile security | OWASP MASVS, MobSF, gitleaks, osv-scanner, Android Keystore                         |
+| Networking      | WebRTC, BLE GATT, mDNS, Java NIO, ESC/POS, WebSocket                                |
+| Cross-platform  | Flutter, Dart, Kotlin Multiplatform, Compose Multiplatform                          |
 
 ## Projects
 
@@ -46,6 +47,19 @@ An Android SDK for on-device face detection, a tool-calling assistant that treat
 **Stack:** Kotlin 2.3, C++20, Android NDK, LiteRT, ML Kit GenAI (Gemini Nano), Gemini API, Jetpack Compose, GitHub Actions
 
 **License:** [PolyForm Noncommercial 1.0.0](https://github.com/huyvubui1609/neuroshield_core/blob/main/LICENSE), source-available
+
+### [Android Agent Kit & android-test-mcp](https://github.com/huyvubui1609/android-agent-kit)
+
+Agent skills, workflows, and an MCP server for Android development with AI coding agents (Kiro, Claude Code, Cursor, Codex, Gemini CLI).
+
+- Published on npm as [`@huyvubui1609/android-test-mcp`](https://www.npmjs.com/package/@huyvubui1609/android-test-mcp) with tokenless OIDC Trusted Publishing and Sigstore provenance.
+- Runs Android unit tests and measures line/branch coverage via Gradle in a single invocation, narrowing JUnit XML in memory to eliminate redundant build overhead.
+- Parses compiler errors, stack traces, test conventions, and mutant survival for test suites across multi-module and multi-flavor Android/JVM projects.
+- Evaluated against real Android repositories (Now in Android, architecture-samples, neuroshield-core) with 311 unit tests and 30 real-Gradle integration tests.
+
+**Stack:** TypeScript, Node.js, Model Context Protocol (MCP), Gradle, Kotlin/Java, Kover, JaCoCo, GitHub Actions OIDC
+
+**License:** [Apache-2.0](https://github.com/huyvubui1609/android-agent-kit/blob/main/LICENSE), open-source
 
 ### [VirtualHub](https://github.com/huyvubui1609/virtualhub)
 
